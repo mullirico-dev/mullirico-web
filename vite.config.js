@@ -1,3 +1,4 @@
+import { cloudArtwork } from './design-system/cloud-artwork.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -6,7 +7,11 @@ const base = process.env.VITE_BASE_PATH || '/';
 
 export default defineConfig({
   base,
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    cloudArtwork(process.env.VITE_SHOP_MEDIA_BASE),
+    react(),
+    tailwindcss(),
+  ],
   server: {
     host: '0.0.0.0',
     port: 5173,
