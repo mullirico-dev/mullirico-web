@@ -21,6 +21,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     env:
+      VITE_SHOP_MEDIA_BASE: https://mullirico-admin-production-451003861182.us-central1.run.app/media/artwork
       VITE_BASE_PATH: /${{ github.event.repository.name }}/
     steps:
       - name: Checkout
