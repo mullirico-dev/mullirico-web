@@ -1,0 +1,65 @@
+name: Deploy production site to Firebase
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: firebase-production
+      url: https://mullirico-cafe-web.web.app
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install and validate
+        run: |
+          make install
+          make ci
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15.34.2
+
+      - name: Authenticate to the website project
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: mullirico-cafe-web
+          workload_identity_provider: ${{ vars.FIREBASE_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Publish and verify the website
+        env:
+          FIREBASE_CLI_DISABLE_MOTD: '1'
+        run: |
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo 'main has moved. The latest run will publish the site.'
+            exit 0
+          fi
+          firebase deploy --only hosting --project mullirico-cafe-web --non-interactive --message "$GITHUB_SHA"
+          origin='https://mullirico-cafe-web.web.app'
+          home=$(curl --fail --silent --show-error --max-time 30 "$origin/")
+          menu=$(curl --fail --silent --show-error --max-time 30 "$origin/menu/")
+          sitemap=$(curl --fail --silent --show-error --max-time 30 "$origin/sitemap.xml")
+          [[ "$home" == *'rel="canonical" href="https://mullirico.com/"'* ]]
+          [[ "$menu" == *'rel="canonical" href="https://mullirico.com/menu/"'* ]]
+          [[ "$sitemap" == *'<loc>https://mullirico.com/menu/</loc>'* ]]

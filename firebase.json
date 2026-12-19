@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "mullirico-cafe-web",
+    "public": "dist",
+    "trailingSlash": true
+  }
+}

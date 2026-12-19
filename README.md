@@ -177,17 +177,25 @@ This repository now supports two deployment targets:
 - The expected URL format is:
   - `https://<github-username>.github.io/mullirico-web/`
 
-### `main` branch → Vercel production
+### `main` branch → Firebase Hosting
 
-- Vercel should track `main` as the Production Branch.
-- Every push or merge to `main` creates the live production deployment used by:
-  - `https://www.mullirico.com`
+- `.github/workflows/deploy-firebase-hosting.yml` checks, builds, and deploys
+  `dist/` to `mullirico-cafe-web` on every update to `main`.
+- The workflow uses keyless Google authentication. The `firebase-production`
+  GitHub environment holds `FIREBASE_WORKLOAD_IDENTITY_PROVIDER` and
+  `FIREBASE_DEPLOY_SERVICE_ACCOUNT` as repository environment variables.
+- `https://mullirico-cafe-web.web.app` is the Firebase verification address.
+  Connect `mullirico.com` and `www.mullirico.com` to this site so both public
+  addresses resolve over HTTPS. Keep `mullirico.com` as the canonical hostname.
+- Keep the website on the Spark plan in its dedicated project. Keep the
+  previous Vercel deployment available until the DNS and TLS cutover passes.
+  `vercel.json` disables automatic Vercel builds.
 
 ### Branch-aware Vite base path
 
 The app uses `VITE_BASE_PATH` in `vite.config.js`.
 
-- Default local/Vercel behavior:
+- Default local and Firebase behavior:
   - `base: /`
 - GitHub Pages workflow behavior:
   - `base: /mullirico-web/`
@@ -266,18 +274,6 @@ make test
 make build
 make ci
 ```
-
-## Deployment Notes
-
-The Vite base path is branch-aware through `VITE_BASE_PATH`:
-
-- local and Vercel production default to `/`
-- the GitHub Pages workflow sets `/mullirico-web/`
-
-The repo also includes `vercel.json`, which disables automatic Vercel deployments for the `dev` branch so the environment split stays clean:
-
-- `dev` → GitHub Pages
-- `main` → Vercel production
 
 ## SEO and Metadata
 
