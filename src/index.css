@@ -120,6 +120,27 @@ main {
   line-height: 0;
 }
 
+.floating-header__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 2vw, 1.4rem);
+}
+
+.floating-header__menu {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 0.3rem;
+  font-size: var(--mr-text-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.floating-header__menu:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
 .floating-header__cta {
   font-size: var(--mr-text-xs);
   font-weight: 600;
@@ -209,9 +230,7 @@ main {
   overflow: hidden;
 }
 
-/* The interior render as a watermark: washed with the cream base so it
-   whispers behind the lockup, and fading to solid at the edges so the
-   wordmark and the botanical divider sit on clean ground. */
+/* Keep the pastry case and tables visible around the centered wordmark. */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -223,18 +242,22 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 48% 50%;
 }
 
 .hero__bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--mr-cafe-base) 97%, transparent) 0%,
-    color-mix(in srgb, var(--mr-cafe-base) 82%, transparent) 48%,
-    var(--mr-cafe-base) 94%
-  );
+  background:
+    linear-gradient(0deg, var(--mr-cafe-base), transparent 25%),
+    radial-gradient(
+      ellipse at 50% 47%,
+      color-mix(in srgb, var(--mr-cafe-base) 94%, transparent) 9%,
+      color-mix(in srgb, var(--mr-cafe-base) 84%, transparent) 31%,
+      color-mix(in srgb, var(--mr-cafe-base) 25%, transparent) 69%,
+      transparent 96%
+    );
 }
 
 @keyframes hero-bg-fade {
@@ -302,9 +325,13 @@ main {
   margin: 2.2rem auto 0;
   max-width: 34rem;
   font-family: var(--mr-font-mono);
-  font-size: var(--mr-text-sm);
-  letter-spacing: var(--mr-tracking-wide);
+  font-size: clamp(0.72rem, 3.2vw, var(--mr-text-sm));
+  letter-spacing: 0.06em;
   line-height: var(--mr-leading-loose);
+}
+
+.hero__menu {
+  margin-top: 1.35rem;
 }
 
 .hero__divider {
@@ -614,6 +641,134 @@ html.js .reveal.is-in .rv-d4 {
 
 .visit__contact a:hover {
   text-decoration-color: var(--mr-cafe-espresso);
+}
+
+.shop-menu {
+  background: var(--mr-cafe-cream);
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem);
+}
+
+.shop-menu__intro {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.shop-menu__intro > p {
+  margin-top: 0.8rem;
+  color: var(--mr-cafe-sage-deep);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+}
+
+.shop-menu__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.45rem, 2vw, 0.85rem);
+  margin-top: 1.4rem;
+}
+
+.shop-menu__nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem clamp(0.65rem, 3vw, 1.3rem);
+  border: 1px solid color-mix(in srgb, var(--mr-cafe-camel) 55%, transparent);
+  border-radius: var(--mr-radius-pill);
+  color: var(--mr-cafe-espresso);
+  font-size: var(--mr-text-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.shop-menu__nav a:hover {
+  border-color: var(--mr-cafe-espresso);
+  background: var(--mr-cafe-base);
+}
+
+.shop-menu__sections {
+  max-width: 78rem;
+  margin: clamp(2.5rem, 6vw, 4.75rem) auto 0;
+}
+
+.menu-section + .menu-section {
+  margin-top: clamp(2.75rem, 7vw, 6rem);
+}
+
+.menu-section > h3 {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--mr-line);
+  padding-bottom: 0.55rem;
+  font: 600 clamp(2.1rem, 5vw, 4rem) / 1.05 var(--mr-font-display-serif);
+  letter-spacing: -0.02em;
+}
+
+.menu-shelf + .menu-shelf {
+  margin-top: clamp(1.65rem, 4vw, 3rem);
+}
+
+.menu-shelf h4 {
+  margin: 0 0 0.8rem;
+  color: var(--mr-cafe-sage-deep);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.menu-shelf__products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-product {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.45rem;
+}
+
+.menu-product__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(ellipse at 52% 30%, var(--mr-cafe-cream), transparent 82%),
+    var(--mr-cafe-base);
+  overflow: hidden;
+}
+
+.menu-product__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.menu-product > span {
+  padding: 0.2rem 0.35rem 0.45rem;
+  text-align: center;
+  font-size: clamp(0.88rem, 1.8vw, 1.08rem);
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .menu-shelf__products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .menu-shelf__products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .visit__space {

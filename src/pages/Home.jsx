@@ -2,13 +2,15 @@ import wordmarkEspresso from '../assets/brand/wordmark-cafe-espresso.svg';
 import BotanicalDivider from '../components/BotanicalDivider';
 import CamelBand from '../components/CamelBand';
 import Reveal from '../components/Reveal';
+import Menu from '../components/Menu';
 import { site, samplers, SITE_STATE } from '../content/site';
-import cafeInterior from '../assets/cafe-interior.jpg';
+import cafeInterior from '../assets/mullirico-cafe-and-bakery.webp';
+import cafeInteriorSmall from '../assets/mullirico-cafe-and-bakery-small.webp';
 import lattePhoto from '../assets/products/latte-cafe.avif';
 import boulePhoto from '../assets/products/sourdough-boule.avif';
 import bouleOverhead from '../assets/products/sourdough-overhead.avif';
 import cinnamonRoll from '../assets/products/cinnamon-roll.avif';
-import turkeySwiss from '../assets/products/turkey-swiss.avif';
+import catalog from '../content/menu.json';
 
 // Small line-art icons in the brand's fine-line vocabulary.
 function CupIcon() {
@@ -81,13 +83,21 @@ function Sampler({ items }) {
 }
 
 function Home() {
+  const chickenPesto = catalog.find(({ name }) => name === 'Chicken Pesto');
+
   return (
     <>
       <section className="hero" id="top" aria-labelledby="hero-title">
-        {/* The interior render, washed with cream so it reads as a
-            watermark behind the lockup, never competing with it. */}
         <div className="hero__bg" aria-hidden="true">
-          <img src={cafeInterior} alt="" width="1312" height="1199" />
+          <img
+            src={cafeInterior}
+            srcSet={`${cafeInteriorSmall} 900w, ${cafeInterior} 1672w`}
+            sizes="100vw"
+            alt=""
+            width="1672"
+            height="941"
+            fetchPriority="high"
+          />
         </div>
         <div className="hero__lockup">
           <h1 id="hero-title" className="hero__wordmark hero-rise">
@@ -96,7 +106,6 @@ function Home() {
               alt="MulliRico"
               width="640"
               height="157"
-              fetchPriority="high"
             />
           </h1>
           <p className="hero__subline hero-rise hero-rise--2">
@@ -113,6 +122,12 @@ function Home() {
               ? 'Cypress area, Houston, TX'
               : `${site.address.city}, ${site.address.region}`}
           </p>
+          <a
+            className="button button--primary hero__menu hero-rise hero-rise--4"
+            href="#menu"
+          >
+            Explore the menu
+          </a>
         </div>
         <BotanicalDivider className="hero__divider hero-rise hero-rise--4" />
         <a
@@ -150,8 +165,7 @@ function Home() {
           </h2>
           <p className="chapter__copy rv rv-d2">
             Espresso on a La Marzocco Linea Classic — hot, iced, and everything
-            in between. Matcha, chai, Thai iced coffee, and hot chocolate for
-            everyone else at the table.
+            in between. We also pour matcha, chai, and house refreshments.
           </p>
           <div className="rv rv-d3">
             <Sampler items={samplers.coffee} />
@@ -182,14 +196,16 @@ function Home() {
             height="600"
             loading="lazy"
           />
-          <img
-            className="chapter__media-secondary"
-            src={turkeySwiss}
-            alt="A turkey and swiss sandwich on toasted sourdough"
-            width="800"
-            height="600"
-            loading="lazy"
-          />
+          {chickenPesto && (
+            <img
+              className="chapter__media-secondary"
+              src={chickenPesto.image}
+              alt="Chicken pesto on house-made focaccia"
+              width={chickenPesto.width}
+              height={chickenPesto.height}
+              loading="lazy"
+            />
+          )}
         </div>
         <div className="chapter__inner chapter__inner--split">
           <WheatIcon />
@@ -223,9 +239,8 @@ function Home() {
             from our kitchen.
           </h2>
           <p className="chapter__copy rv rv-d2">
-            Cinnamon rolls, custard cream bread, banana bread, cookies — and a
-            cake case of flan, tres leches, crepe cakes, and whole cakes
-            designed and made to order in-house.
+            Sourdough cinnamon rolls, brownies, and cupcakes share the pastry
+            case with coconut cake and tres leches.
           </p>
           <div className="rv rv-d3">
             <Sampler items={samplers.bakery} />
@@ -242,6 +257,8 @@ function Home() {
         </div>
       </Reveal>
 
+      <Menu />
+
       <Reveal
         as="section"
         className="chapter chapter--split chapter--story"
@@ -257,8 +274,8 @@ function Home() {
           <p className="chapter__copy rv rv-d2">
             MulliRico started in a home kitchen with flour, water, and a
             sourdough starter we still feed every day. She bakes and designs the
-            cakes; he keeps everything else running. In November 2026 we open
-            our own café in the Cypress area of Houston.
+            cakes; he keeps everything else running. We now bake and serve
+            coffee at our café in the Cypress area of Houston.
           </p>
           <p className="chapter__signoff rv rv-d3">Passionately crafted.</p>
         </div>
@@ -324,14 +341,13 @@ function Home() {
         <figure className="visit__space rv-img">
           <img
             src={cafeInterior}
-            alt="Rendering of the MulliRico café interior: a cream stone counter with a pastry case and espresso bar, an arched pass-through, pendant lights, and a tufted banquette with small round tables"
-            width="1312"
-            height="1199"
+            srcSet={`${cafeInteriorSmall} 900w, ${cafeInterior} 1672w`}
+            sizes="(min-width: 900px) 900px, 100vw"
+            alt="Inside the MulliRico café, with a pastry case, espresso bar, and tables by the window"
+            width="1672"
+            height="941"
             loading="lazy"
           />
-          <figcaption>
-            An early look at the space we are building — see you in November.
-          </figcaption>
         </figure>
       </Reveal>
     </>

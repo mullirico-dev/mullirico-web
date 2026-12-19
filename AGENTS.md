@@ -28,20 +28,19 @@ Brand rules enforced in this repo:
 
 A **single page** (`/`), prerendered to static HTML; there is no
 client-side router and no secondary pages — navigation is scrolling, plus
-in-page anchors (`#visit`, `#top`). `npm run build` runs the client build,
+in-page anchors (`#menu`, `#visit`, `#top`). `npm run build` runs the client build,
 an SSR build of `src/prerender.jsx`, and `scripts/prerender.mjs`, which
 bakes the page HTML, meta, JSON-LD, `sitemap.xml`, and `robots.txt` into
 `dist/`. The page must keep shipping its real content in the initial HTML
 response — verify with `curl` against `npm run preview` after build
 changes.
 
-Product constraints, per the owner: the site is a showcase — **no full
-menu, no prices, no ordering**. Offerings appear only as short sampler
-lines. Business facts (address, phone, socials, hours, the `SITE_STATE`
-pre-opening flag) and the sampler lines live in `src/content/site.js`;
-the structured-data generator in `src/seo.js` reads from it — never
-hardcode an address, handle, or price in a component. See `REDESIGN.md`
-for operations.
+The site is a showcase with a public catalog and **no prices or ordering**.
+Use the approved published shop catalog for the names, grouping, and photos in
+`src/content/menu.json`; only those public fields may be exported. Keep the
+site static and independent of authenticated shop APIs. Business facts and
+sampler lines live in `src/content/site.js`. The structured-data generator in
+`src/seo.js` reads those facts. See `REDESIGN.md` for operations.
 
 Scroll reveals use the `Reveal` component (IntersectionObserver toggling
 `is-in` in both scroll directions). The styles that hide un-revealed

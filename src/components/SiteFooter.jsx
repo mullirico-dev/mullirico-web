@@ -1,5 +1,5 @@
 import wordmarkCream from '../assets/brand/wordmark-cafe-cream.svg';
-import { site } from '../content/site';
+import { site, SITE_STATE } from '../content/site';
 
 function SiteFooter() {
   return (
@@ -47,7 +47,8 @@ function SiteFooter() {
         </div>
       </div>
       <p className="site-footer__legal">
-        Café and bakery · Est. 2026 · {site.openingText}
+        Café and bakery · Est. 2026 ·{' '}
+        {SITE_STATE === 'open' ? 'Cypress, Houston' : site.openingText}
       </p>
     </footer>
   );

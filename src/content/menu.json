@@ -1,0 +1,418 @@
+[
+  {
+    "name": "Americano",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/americano-4d8ddcc10f.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Birria Oaxaca Cheese",
+    "section": "SANDWICHES",
+    "group": "focaccia",
+    "image": "/menu/photos/birria-oaxaca-cheese-49866a4af4.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Brie & Fig",
+    "section": "SANDWICHES",
+    "group": "focaccia",
+    "image": "/menu/photos/brie-fig-3342c71b1c.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Brownie",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/brownie-6139f3dc2d.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Cappuccino",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/cappuccino-41189bd26b.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Cheese & Jalapeño Sourdough Bread",
+    "section": "BAKERY",
+    "group": "sourdough-breads",
+    "image": "/menu/photos/cheese-jalapeno-sourdough-bread-ab3b02896f.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Chicken Pesto",
+    "section": "SANDWICHES",
+    "group": "focaccia",
+    "image": "/menu/photos/chicken-pesto-baef9d90bf.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Chocolate Milk",
+    "section": "DRINKS",
+    "group": "other-drinks",
+    "image": "/menu/photos/chocolate-milk-ea9e6ac60e.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Coconut Americano",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/coconut-americano-0c734f34fe.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Coconut Cake Slice",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/coconut-cake-slice-d4a9b740d2.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Coconut Cloud Matcha",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/coconut-cloud-matcha-636f153166.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Cortado",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/cortado-562cb3472f.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Strawberry Cupcake",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/strawberry-cupcake-4e0297a949.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Chocolate Cupcake",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/chocolate-cupcake-f5a723f311.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Espresso",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/espresso-1c928491c2.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Flat White",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/flat-white-f52e04465a.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Fresh Orange Juice",
+    "section": "DRINKS",
+    "group": "other-drinks",
+    "image": "/menu/photos/fresh-orange-juice-ec2aaace6f.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Grilled Cheese",
+    "section": "SANDWICHES",
+    "group": "sourdough-sandwiches",
+    "image": "/menu/photos/grilled-cheese-b84b3cf1a0.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Ham Cheese",
+    "section": "SANDWICHES",
+    "group": "sourdough-sandwiches",
+    "image": "/menu/photos/ham-cheese-6828323857.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Harvest Grain Sourdough Bread",
+    "section": "BAKERY",
+    "group": "sourdough-breads",
+    "image": "/menu/photos/harvest-grain-sourdough-bread-d7d7d9b536.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Honey Lemon Americano Soda",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/honey-lemon-americano-soda-081180732e.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Hot Chai Latte",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/hot-chai-latte-c568e46675.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Hot Matcha Latte",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/hot-matcha-latte-6cb0b5397d.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Americano",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/iced-americano-2229418581.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Cappuccino",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/iced-cappuccino-bed40ac948.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Chai Latte",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/iced-chai-latte-1f0449c1f0.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Latte",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/iced-latte-805ef09713.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Matcha Latte",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/iced-matcha-latte-4ee667489d.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Mocha",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/iced-mocha-066ef5ad83.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Iced Tea Forté",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/iced-tea-forte-055855c16f.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Latte",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/latte-05cb01bfd7.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Limoncello",
+    "section": "DRINKS",
+    "group": "other-drinks",
+    "image": "/menu/photos/limoncello-b53ccdfcba.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Matcha Lemon Honey Fizz",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/matcha-lemon-honey-fizz-2f173caf8c.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Mocha",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/mocha-47ee553491.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Orangino (Orange Americano)",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/orangino-orange-americano-1e43d18b42.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Prosciutto Mozzarella",
+    "section": "SANDWICHES",
+    "group": "focaccia",
+    "image": "/menu/photos/prosciutto-mozzarella-b6003d725b.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Pure Matcha",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/pure-matcha-7f61d7da7b.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sourdough Bread",
+    "section": "BAKERY",
+    "group": "sourdough-breads",
+    "image": "/menu/photos/sourdough-bread-a2fd05c67d.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sourdough Cinnamon Roll – Caramel Pecan",
+    "section": "BAKERY",
+    "group": "cinnamon-rolls",
+    "image": "/menu/photos/sourdough-cinnamon-roll-caramel-pecan-0df946d48e.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sourdough Cinnamon Roll – Cream Cheese",
+    "section": "BAKERY",
+    "group": "cinnamon-rolls",
+    "image": "/menu/photos/sourdough-cinnamon-roll-cream-cheese-286f64af25.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sourdough Cinnamon Roll – Raisin Vanilla Glaze",
+    "section": "BAKERY",
+    "group": "cinnamon-rolls",
+    "image": "/menu/photos/sourdough-cinnamon-roll-raisin-vanilla-glaze-e0c79335bf.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sourdough Cinnamon Roll – Vanilla Glaze",
+    "section": "BAKERY",
+    "group": "cinnamon-rolls",
+    "image": "/menu/photos/sourdough-cinnamon-roll-vanilla-glaze-661c32e074.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Spinach Cheese",
+    "section": "SANDWICHES",
+    "group": "sourdough-sandwiches",
+    "image": "/menu/photos/spinach-cheese-2b6a6d5e32.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Strawberry Matcha Latte",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/strawberry-matcha-latte-2cdb215a77.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Tea Forté",
+    "section": "DRINKS",
+    "group": "tea",
+    "image": "/menu/photos/tea-forte-0c9851d131.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Thai-Style Iced Espresso (Es Yen)",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/thai-style-iced-espresso-es-yen-bae6ad453d.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Traditional Macchiato",
+    "section": "DRINKS",
+    "group": "coffee",
+    "image": "/menu/photos/traditional-macchiato-50d18fe891.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Tres Leches",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/tres-leches-65cd383acc.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Tuna Cheese",
+    "section": "SANDWICHES",
+    "group": "sourdough-sandwiches",
+    "image": "/menu/photos/tuna-cheese-250f1c6501.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Walnut Cranberry Sourdough Bread",
+    "section": "BAKERY",
+    "group": "sourdough-breads",
+    "image": "/menu/photos/walnut-cranberry-sourdough-bread-7c78ac99d8.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Whole Coconut",
+    "section": "DRINKS",
+    "group": "other-drinks",
+    "image": "/menu/photos/whole-coconut-5f88b4face.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
+    "name": "Sparkling Water",
+    "section": "DRINKS",
+    "group": "other-drinks",
+    "image": "/menu/photos/sparkling-water-9525547d90.avif",
+    "width": 1000,
+    "height": 750
+  }
+]

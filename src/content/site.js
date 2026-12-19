@@ -2,7 +2,7 @@
 // structured-data generator needs about the business lives here, once.
 
 // Flip to 'open' on opening day. Nothing else needs to change.
-export const SITE_STATE = 'preopening'; // 'preopening' | 'open'
+export const SITE_STATE = 'open'; // 'preopening' | 'open'
 
 export const site = {
   name: 'MulliRico Café and Bakery',
@@ -35,28 +35,27 @@ export const site = {
     'https://maps.apple.com/?address=9522+Huffmeister+Rd,+Houston,+TX+77095',
 };
 
-// The showcase deliberately shows no full menu and no prices — just a
-// taste of each craft. Edit these sampler lines freely.
+// Short highlights for the editorial chapters. The full public menu is in menu.json.
 export const samplers = {
   coffee: [
     'Espresso',
     'Cappuccino',
     'Flat white',
-    'Cold brew',
+    'Latte',
     'Matcha latte',
     'Chai',
   ],
   sourdough: [
     'Classic country',
     'Cheddar jalapeño',
-    'Roasted garlic parmesan',
-    'Cinnamon raisin',
+    'Walnut cranberry',
+    'Harvest grain',
   ],
   bakery: [
     'Cinnamon rolls',
-    'Custard cream bread',
-    'Flan',
+    'Strawberry cupcakes',
+    'Chocolate cupcakes',
     'Tres leches',
-    'Custom cakes',
+    'Brownies',
   ],
 };

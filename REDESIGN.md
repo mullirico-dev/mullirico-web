@@ -53,8 +53,12 @@ curl -s http://localhost:4173/ | grep -o 'Come find us'
 
 - **Business facts** — `src/content/site.js`: address, phone, Instagram,
   tagline, hours, and the `SITE_STATE` flag.
-- **Sampler lines** — `samplers` in the same file. These are the only
-  menu-like content on the site; there are intentionally no prices.
+- **Sampler lines** — `samplers` in the same file, for the editorial chapters.
+- **Public menu** — update `src/content/menu.json` from a reviewed published
+  shop menu. Copy only customer-facing names, sections, groups, dimensions, and
+  verified product photos. Store the images under `public/menu/photos/` with
+  a content hash in the filename. Keep prices, stock and internal identifiers
+  out of the export. Publish a website update when the public offerings change.
 - **Chapter copy** — directly in `src/pages/Home.jsx`.
 
 ## Flipping pre-opening to open
@@ -62,6 +66,18 @@ curl -s http://localhost:4173/ | grep -o 'Come find us'
 Change `SITE_STATE` to `'open'` in `src/content/site.js` — the hero status
 switches from "Opening November 2026" to "Now open". Fill in `site.hours`
 to replace the "Hours coming soon" slots at the same time.
+
+## Website analytics
+
+Enable Web Analytics for the existing site in the Vercel project's **Analytics**
+tab. Once deployed, the site reports page views from `mullirico.com` and
+`www.mullirico.com`. Development and preview hosts do not report events.
+Tracking strips query strings and URL fragments from page views.
+
+In the Analytics tab, choose a date range and daily granularity to review
+visitors, page views and bounce rate. Referrers and device or browser breakdowns
+help explain how people arrive and browse. Recording starts after Analytics is
+enabled and the updated site is live.
 
 ## Design tokens
 
