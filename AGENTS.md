@@ -26,9 +26,9 @@ Brand rules enforced in this repo:
 
 ## Architecture
 
-A **single page** (`/`), prerendered to static HTML; there is no
-client-side router and no secondary pages — navigation is scrolling, plus
-in-page anchors (`#menu`, `#visit`, `#top`). `npm run build` runs the client build,
+The home page (`/`) and dedicated menu (`/menu/`) are prerendered to static
+HTML. Standard links navigate between pages, and anchors jump to the visit
+section or menu categories. There is no client-side router. `npm run build` runs the client build,
 an SSR build of `src/prerender.jsx`, and `scripts/prerender.mjs`, which
 bakes the page HTML, meta, JSON-LD, `sitemap.xml`, and `robots.txt` into
 `dist/`. The page must keep shipping its real content in the initial HTML
