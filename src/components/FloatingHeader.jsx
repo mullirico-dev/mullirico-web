@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import wordmarkEspresso from '../assets/brand/wordmark-cafe-espresso.svg';
 
 // Translucent chrome that materializes once the hero has scrolled by,
-// like content sliding under a toolbar. It carries no tabs — just the
-// wordmark (back to top) and one anchor into the visit section.
+// keeping Menu and Plan a visit available as the customer browses.
 function FloatingHeader() {
   const [shown, setShown] = useState(false);
 
@@ -35,13 +34,22 @@ function FloatingHeader() {
           loading="lazy"
         />
       </a>
-      <a
-        className="floating-header__cta"
-        href="#visit"
-        tabIndex={shown ? 0 : -1}
-      >
-        Plan a visit
-      </a>
+      <nav className="floating-header__links" aria-label="Main navigation">
+        <a
+          className="floating-header__menu"
+          href="#menu"
+          tabIndex={shown ? 0 : -1}
+        >
+          Menu
+        </a>
+        <a
+          className="floating-header__cta"
+          href="#visit"
+          tabIndex={shown ? 0 : -1}
+        >
+          Plan a visit
+        </a>
+      </nav>
     </header>
   );
 }

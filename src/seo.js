@@ -8,7 +8,7 @@ export const pages = {
     path: '/',
     title: 'MulliRico Café and Bakery | Coffee shop in Cypress, Houston TX',
     description:
-      'MulliRico is a family-run café and bakery opening November 2026 at 9522 Huffmeister Rd, Houston TX. Specialty coffee, artisan sourdough, and homemade bakery — crafted from scratch.',
+      'MulliRico is a family-run café and bakery at 9522 Huffmeister Rd, Houston TX. Specialty coffee, artisan sourdough, and homemade bakery — crafted from scratch.',
   },
 };
 
@@ -28,7 +28,7 @@ export function cafeJsonLd() {
       addressCountry: 'US',
     },
     servesCuisine: ['Coffee', 'Bakery', 'Sandwiches', 'Desserts'],
-    priceRange: '$',
+    hasMenu: `${site.url}/#menu`,
     sameAs: [site.instagram.url],
     foundingDate: site.openingDate,
     slogan: site.tagline,
