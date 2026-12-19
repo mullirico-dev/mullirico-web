@@ -69,15 +69,10 @@ to replace the "Hours coming soon" slots at the same time.
 
 ## Website analytics
 
-Enable Web Analytics for the existing site in the Vercel project's **Analytics**
-tab. Once deployed, the site reports page views from `mullirico.com` and
-`www.mullirico.com`. Development and preview hosts do not report events.
-Tracking strips query strings and URL fragments from page views.
-
-In the Analytics tab, choose a date range and daily granularity to review
-visitors, page views and bounce rate. Referrers and device or browser breakdowns
-help explain how people arrive and browse. Recording starts after Analytics is
-enabled and the updated site is live.
+The Firebase site has no website analytics integration configured. For
+no-cost visitor and menu traffic reports, set up a Google Analytics 4 Standard
+web stream for `mullirico.com` and configure the public site and the Admin
+Website Traffic report to use it. Keep collection on the public hostnames.
 
 ## Design tokens
 
