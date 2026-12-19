@@ -5,7 +5,7 @@ import { samplers } from './content/site';
 import catalog from './content/menu.json';
 import { cafeJsonLd } from './seo';
 
-describe('single-page site', () => {
+describe('MulliRico site', () => {
   it('renders the shop name as the page heading', () => {
     render(<App />);
     const heading = screen.getByRole('heading', { level: 1 });
@@ -53,19 +53,37 @@ describe('single-page site', () => {
     }
   });
 
-  it('renders all published catalog names in their public menu sections', () => {
+  it('keeps the homepage editorial and links to the dedicated menu', () => {
     render(<App />);
-    const menu = screen.getByRole('region', { name: 'Our menu' });
+    expect(
+      screen.getByRole('link', { name: 'Explore the menu' }),
+    ).toHaveAttribute('href', '/menu/');
+    expect(
+      screen.queryByRole('heading', { name: 'Our menu' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('renders all published names in the dedicated menu and keeps the category links', () => {
+    render(<App page="menu" />);
+    expect(
+      screen.getByRole('heading', { name: 'Our menu', level: 1 }),
+    ).toBeInTheDocument();
+    const menu = screen.getByRole('main');
     expect(within(menu).getAllByRole('listitem')).toHaveLength(catalog.length);
     for (const product of catalog) {
-      expect(within(menu).getByText(product.name)).toBeInTheDocument();
+      expect(within(menu).getAllByText(product.name).length).toBeGreaterThan(0);
     }
     const categories = within(menu).getByRole('navigation', {
-      name: 'Menu categories',
+      name: 'Jump to a menu category',
     });
     expect(
       within(categories).getByRole('link', { name: 'Breadcraft' }),
-    ).toHaveAttribute('href', '#menu-breadcraft');
+    ).toHaveAttribute('href', '#breadcraft');
+    expect(screen.getByRole('link', { name: 'Menu' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(menu.textContent).not.toMatch(/\$\d/);
   });
 
   it('never shows a price', () => {
@@ -98,6 +116,6 @@ describe('structured data', () => {
     expect(data.address.addressLocality).toBe('Houston');
     expect(data.address.postalCode).toBe('77095');
     expect(data.telephone).toBe('+1-346-563-8998');
-    expect(data.hasMenu).toBe('https://mullirico.com/#menu');
+    expect(data.hasMenu).toBe('https://mullirico.com/menu/');
   });
 });

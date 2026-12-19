@@ -2,7 +2,6 @@ import wordmarkEspresso from '../assets/brand/wordmark-cafe-espresso.svg';
 import BotanicalDivider from '../components/BotanicalDivider';
 import CamelBand from '../components/CamelBand';
 import Reveal from '../components/Reveal';
-import Menu from '../components/Menu';
 import { site, samplers, SITE_STATE } from '../content/site';
 import cafeInterior from '../assets/mullirico-cafe-and-bakery.webp';
 import cafeInteriorSmall from '../assets/mullirico-cafe-and-bakery-small.webp';
@@ -124,7 +123,7 @@ function Home() {
           </p>
           <a
             className="button button--primary hero__menu hero-rise hero-rise--4"
-            href="#menu"
+            href="/menu/"
           >
             Explore the menu
           </a>
@@ -256,8 +255,6 @@ function Home() {
           />
         </div>
       </Reveal>
-
-      <Menu />
 
       <Reveal
         as="section"

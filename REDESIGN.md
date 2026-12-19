@@ -1,12 +1,12 @@
 # REDESIGN.md — MulliRico Café and Bakery site
 
-The 2026 redesign turned the site into a **single-page, scroll-driven
-showcase** for the MulliRico Coffee Shop — no tabs, no full menu, no
-prices. This file explains how to operate it.
+The site introduces MulliRico Café and Bakery on the homepage and gives the
+public menu its own `/menu/` page. Both use the same navigation and branding.
+The public menu lists products without prices.
 
-## The page
+## The homepage
 
-One route (`/`), composed in `src/pages/Home.jsx` as scroll chapters:
+The homepage (`/`) is composed in `src/pages/Home.jsx` as scroll chapters.
 
 1. **Hero** — full-viewport wordmark lockup, opening status, botanical
    divider, scroll cue.
@@ -54,7 +54,7 @@ curl -s http://localhost:4173/ | grep -o 'Come find us'
 - **Business facts** — `src/content/site.js`: address, phone, Instagram,
   tagline, hours, and the `SITE_STATE` flag.
 - **Sampler lines** — `samplers` in the same file, for the editorial chapters.
-- **Public menu** — update `src/content/menu.json` from a reviewed published
+- **Public menu** — `/menu/` has its own prerendered page and category links. Update `src/content/menu.json` from a reviewed published
   shop menu. Copy only customer-facing names, sections, groups, dimensions, and
   verified product photos. Store the images under `public/menu/photos/` with
   a content hash in the filename. Keep prices, stock and internal identifiers

@@ -5,9 +5,10 @@ import App from './App';
 import './index.css';
 
 const container = document.getElementById('root');
+const page = /^\/menu\/?$/.test(window.location.pathname) ? 'menu' : 'home';
 const app = (
   <StrictMode>
-    <App />
+    <App page={page} />
   </StrictMode>
 );
 

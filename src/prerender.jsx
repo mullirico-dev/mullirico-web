@@ -5,7 +5,7 @@ import App from './App';
 import { pages, jsonLdForPage } from './seo';
 
 export function render(page) {
-  const html = renderToString(<App />);
+  const html = renderToString(<App page={page} />);
   const meta = pages[page];
   const jsonLd = jsonLdForPage(page);
   return { html, meta, jsonLd };
