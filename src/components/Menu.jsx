@@ -17,7 +17,7 @@ const sections = [
     title: 'Breadcraft',
     groups: [
       ['sourdough-sandwiches', 'Sourdough melts', 'Grilled Cheese'],
-      ['focaccia', 'Signature focaccia', 'Chicken Pesto'],
+      ['focaccia', 'Signature focaccia', 'Focaccia Tuna'],
     ],
   },
   {

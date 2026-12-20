@@ -73,6 +73,17 @@ describe('MulliRico site', () => {
     for (const product of catalog) {
       expect(within(menu).getAllByText(product.name).length).toBeGreaterThan(0);
     }
+    const focaccia = within(menu).getByRole('region', {
+      name: 'Signature focaccia',
+    });
+    expect(
+      within(focaccia).getByText('Focaccia Tuna', { selector: 'li' }),
+    ).toBeInTheDocument();
+    expect(focaccia.querySelector('img')).toHaveAttribute(
+      'src',
+      catalog.find(({ name }) => name === 'Focaccia Tuna').image,
+    );
+    expect(focaccia).not.toHaveTextContent('Tuna Cheese');
     const refreshments = within(menu).getByRole('region', {
       name: 'Refreshments',
     });
