@@ -8,7 +8,7 @@ const sections = [
     groups: [
       ['coffee', 'Coffee', 'Latte'],
       ['tea', 'Matcha & tea', 'Strawberry Matcha Latte'],
-      ['other-drinks', 'Refreshments', 'Fresh Orange Juice'],
+      ['other-drinks', 'Refreshments', 'Strawberry Lemon Honey Fizz'],
     ],
   },
   {

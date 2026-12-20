@@ -73,6 +73,19 @@ describe('MulliRico site', () => {
     for (const product of catalog) {
       expect(within(menu).getAllByText(product.name).length).toBeGreaterThan(0);
     }
+    const refreshments = within(menu).getByRole('region', {
+      name: 'Refreshments',
+    });
+    const fizz = 'Strawberry Lemon Honey Fizz';
+    expect(within(refreshments).getByText('Limoncello')).toBeInTheDocument();
+    expect(
+      within(refreshments).getByText(fizz, { selector: 'li' }),
+    ).toBeInTheDocument();
+    expect(refreshments.querySelector('figcaption')).toHaveTextContent(fizz);
+    expect(refreshments.querySelector('img')).toHaveAttribute(
+      'src',
+      catalog.find(({ name }) => name === fizz).image,
+    );
     const categories = within(menu).getByRole('navigation', {
       name: 'Jump to a menu category',
     });
