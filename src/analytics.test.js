@@ -4,7 +4,6 @@ import { eligible } from './analytics';
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
-  localStorage.clear();
   delete window.dataLayer;
   document
     .querySelectorAll("script[src*='googletagmanager']")
@@ -29,18 +28,25 @@ describe('public website analytics', () => {
   });
   it('sends only opted-in views once and respects withdrawal', async () => {
     vi.resetModules();
+    const storage = new Map();
+    vi.stubGlobal('localStorage', {
+      getItem: (key) => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+    });
     vi.stubEnv('VITE_GA4_MEASUREMENT_ID', 'G-TEST000000');
     vi.stubGlobal(
       'location',
       new URL('https://www.mullirico.com/menu/?token=private#x'),
     );
-    const { applyChoice, productOpened } = await import('./analytics');
+    const { applyChoice, preference, productOpened } =
+      await import('./analytics');
     const item = { name: 'Latte', group: 'coffee' };
     productOpened(item);
     applyChoice(false);
     expect(window.dataLayer).toBeUndefined();
     applyChoice(true);
     applyChoice(true);
+    expect(preference()).toBe('yes');
     productOpened(item);
     expect(
       document.querySelectorAll("script[src*='googletagmanager']"),
@@ -50,8 +56,21 @@ describe('public website analytics', () => {
     ).toEqual(['page_view', 'view_item']);
     expect(JSON.stringify(window.dataLayer)).not.toContain('private');
     applyChoice(false);
+    expect(preference()).toBe('no');
     productOpened(item);
     expect(window.dataLayer.filter((x) => x[0] === 'event')).toHaveLength(2);
     expect(window['ga-disable-G-TEST000000']).toBe(true);
+  });
+
+  it('respects a refusal when browser storage is unavailable', async () => {
+    vi.resetModules();
+    vi.stubEnv('VITE_GA4_MEASUREMENT_ID', 'G-TEST000000');
+    vi.stubGlobal('location', new URL('https://www.mullirico.com/'));
+    vi.stubGlobal('localStorage', undefined);
+    const { applyChoice, preference } = await import('./analytics');
+    expect(preference()).toBeNull();
+    applyChoice(false);
+    expect(preference()).toBe('no');
+    expect(window.dataLayer).toBeUndefined();
   });
 });
