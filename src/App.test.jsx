@@ -77,7 +77,7 @@ describe('MulliRico site', () => {
       name: 'Signature focaccia',
     });
     expect(
-      within(focaccia).getByText('Focaccia Tuna', { selector: 'li' }),
+      within(focaccia).getByText('Focaccia Tuna', { selector: 'button' }),
     ).toBeInTheDocument();
     expect(focaccia.querySelector('img')).toHaveAttribute(
       'src',
@@ -90,7 +90,7 @@ describe('MulliRico site', () => {
     const fizz = 'Strawberry Lemon Honey Fizz';
     expect(within(refreshments).getByText('Limoncello')).toBeInTheDocument();
     expect(
-      within(refreshments).getByText(fizz, { selector: 'li' }),
+      within(refreshments).getByText(fizz, { selector: 'button' }),
     ).toBeInTheDocument();
     expect(refreshments.querySelector('figcaption')).toHaveTextContent(fizz);
     expect(refreshments.querySelector('img')).toHaveAttribute(

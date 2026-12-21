@@ -1,3 +1,4 @@
+import AnalyticsChoice from './AnalyticsChoice';
 import wordmarkCream from '../assets/brand/wordmark-cafe-cream.svg';
 import { site, SITE_STATE } from '../content/site';
 
@@ -50,6 +51,7 @@ function SiteFooter() {
         Café and bakery · Est. 2026 ·{' '}
         {SITE_STATE === 'open' ? 'Cypress, Houston' : site.openingText}
       </p>
+      <AnalyticsChoice />
     </footer>
   );
 }
