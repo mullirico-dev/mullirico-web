@@ -5,7 +5,16 @@ export default function AnalyticsChoice() {
   const [mode, setMode] = useState('hidden');
   useEffect(() => {
     if (!eligible()) return;
-    function sync() {
+    function sync(event) {
+      // The first pageshow may arrive after a visitor opens preferences.
+      // Only a restored history entry needs to reread the saved choice.
+      if (event?.type === 'pageshow' && !event.persisted) return;
+      if (
+        event?.type === 'storage' &&
+        event.key &&
+        event.key !== 'mullirico.analytics.v1'
+      )
+        return;
       const value = preference();
       applyChoice(value === 'yes', false);
       setMode(value ? 'link' : 'ask');
