@@ -25,7 +25,7 @@ const sections = [
     id: 'bakery',
     title: 'Bakery',
     groups: [
-      ['desserts', 'Cakes & desserts', 'Chocolate Cupcake'],
+      ['desserts', 'Cakes & desserts', 'Banana Roll'],
       [
         'cinnamon-rolls',
         'Cinnamon rolls',

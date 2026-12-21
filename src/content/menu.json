@@ -8,6 +8,14 @@
     "height": 750
   },
   {
+    "name": "Banana Roll",
+    "section": "BAKERY",
+    "group": "desserts",
+    "image": "/menu/photos/banana-roll-ce9f8f0c23.avif",
+    "width": 1000,
+    "height": 750
+  },
+  {
     "name": "Birria Oaxaca Cheese",
     "section": "SANDWICHES",
     "group": "focaccia",
