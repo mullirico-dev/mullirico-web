@@ -83,15 +83,14 @@ export function applyChoice(accept, remember = true) {
     analytics_storage: 'granted',
   });
   tag('js', new Date());
+  // Each static document configures the tag once. It sends the page view itself.
   tag('config', measurement, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    send_page_view: false,
     page_location: location.origin + (menu ? '/menu/' : '/'),
     page_title: menu ? 'Our menu' : 'MulliRico Café and Bakery',
     page_referrer: referrer(),
   });
-  tag('event', 'page_view', { send_to: measurement });
   const script = document.createElement('script');
   script.async = true;
   script.referrerPolicy = 'origin';
