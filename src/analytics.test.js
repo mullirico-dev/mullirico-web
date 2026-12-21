@@ -51,14 +51,18 @@ describe('public website analytics', () => {
     expect(
       document.querySelectorAll("script[src*='googletagmanager']"),
     ).toHaveLength(1);
+    const configs = window.dataLayer.filter((x) => x[0] === 'config');
+    expect(configs).toHaveLength(1);
+    expect(configs[0][2]).not.toHaveProperty('send_page_view');
+    expect(configs[0][2].page_location).toBe('https://www.mullirico.com/menu/');
     expect(
       window.dataLayer.filter((x) => x[0] === 'event').map((x) => x[1]),
-    ).toEqual(['page_view', 'view_item']);
+    ).toEqual(['view_item']);
     expect(JSON.stringify(window.dataLayer)).not.toContain('private');
     applyChoice(false);
     expect(preference()).toBe('no');
     productOpened(item);
-    expect(window.dataLayer.filter((x) => x[0] === 'event')).toHaveLength(2);
+    expect(window.dataLayer.filter((x) => x[0] === 'event')).toHaveLength(1);
     expect(window['ga-disable-G-TEST000000']).toBe(true);
   });
 
