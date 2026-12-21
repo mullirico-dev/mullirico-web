@@ -33,7 +33,12 @@ jobs:
           cache: npm
 
       - name: Install and validate
+        env:
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
         run: |
+          if [[ -n "$VITE_GA4_MEASUREMENT_ID" ]]; then
+            [[ "$VITE_GA4_MEASUREMENT_ID" =~ ^G-[A-Z0-9]{6,16}$ ]]
+          fi
           make install
           make ci
 

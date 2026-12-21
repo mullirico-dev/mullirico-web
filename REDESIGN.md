@@ -69,10 +69,14 @@ to replace the "Hours coming soon" slots at the same time.
 
 ## Website analytics
 
-The Firebase site has no website analytics integration configured. For
-no-cost visitor and menu traffic reports, set up a Google Analytics 4 Standard
-web stream for `mullirico.com` and configure the public site and the Admin
-Website Traffic report to use it. Keep collection on the public hostnames.
+Set the public GA4_MEASUREMENT_ID in firebase-production for the dedicated
+Standard property. Turn off enhanced measurement, ads and Google signals.
+Only the public home and menu hosts load the tag after opt-in. No tag runs on
+preview hosts or with a privacy opt-out signal. Visitors can withdraw in the footer.
+The site sends a page view with a normalized URL and origin-only referrer. An explicit
+product photo open sends view_item with the public name and group. No order or
+customer identifier is used. Verify in GA4 Realtime. Remove the variable and rebuild
+to disable. The Cloud Admin report uses a separate numeric property ID.
 
 ## Design tokens
 

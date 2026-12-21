@@ -1,3 +1,5 @@
+import { useState, useRef } from 'react';
+import { productOpened } from '../analytics';
 import catalog from '../content/menu.json';
 
 const sections = [
@@ -60,6 +62,13 @@ function MenuPhoto({ product, featured = false }) {
 }
 
 export default function Menu() {
+  const [selected, setSelected] = useState(null);
+  const dialog = useRef(null);
+  function showPhoto(product) {
+    setSelected(product);
+    dialog.current.showModal();
+    productOpened(product);
+  }
   return (
     <div className="public-menu">
       <section className="menu-cover" aria-labelledby="menu-title">
@@ -109,8 +118,16 @@ export default function Menu() {
                   <div className="menu-editorial__body">
                     <h3 id={`shelf-${group}`}>{label}</h3>
                     <ul className="menu-editorial__items" role="list">
-                      {products.map(({ name }) => (
-                        <li key={name}>{name}</li>
+                      {products.map((product) => (
+                        <li key={product.name}>
+                          <button
+                            type="button"
+                            aria-haspopup="dialog"
+                            onClick={() => showPhoto(product)}
+                          >
+                            {product.name}
+                          </button>
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -122,6 +139,27 @@ export default function Menu() {
         ))}
       </div>
 
+      <dialog
+        className="menu-preview"
+        ref={dialog}
+        aria-label={selected?.name || 'Product photo'}
+        onClose={() => setSelected(null)}
+      >
+        <form method="dialog">
+          <button type="submit">Close</button>
+        </form>
+        {selected && (
+          <figure>
+            <img
+              src={selected.image}
+              alt={selected.name}
+              width={selected.width}
+              height={selected.height}
+            />
+            <figcaption>{selected.name}</figcaption>
+          </figure>
+        )}
+      </dialog>
       <div className="menu-visit">
         <h2>Come by the café.</h2>
         <a className="button button--primary" href="/#visit">
