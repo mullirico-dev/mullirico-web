@@ -87,6 +87,11 @@ describe('MulliRico site', () => {
     const refreshments = within(menu).getByRole('region', {
       name: 'Refreshments',
     });
+    expect(
+      within(refreshments).getByText('Strawberry Cloud Milk', {
+        selector: 'button',
+      }),
+    ).toBeInTheDocument();
     const fizz = 'Strawberry Lemon Honey Fizz';
     expect(within(refreshments).getByText('Limoncello')).toBeInTheDocument();
     expect(
