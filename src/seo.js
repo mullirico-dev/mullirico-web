@@ -4,6 +4,18 @@
 import { site } from './content/site.js';
 
 export const pages = {
+  privacy: {
+    path: '/privacy/',
+    title: 'Social media privacy policy | MulliRico Café and Bakery',
+    description:
+      'How MulliRico Social Agent handles Facebook and Instagram messages, comments and replies.',
+  },
+  deletion: {
+    path: '/data-deletion/',
+    title: 'Social data deletion | MulliRico Café and Bakery',
+    description:
+      'How to request deletion of your Facebook and Instagram data from MulliRico Social Agent.',
+  },
   home: {
     path: '/',
     title: 'MulliRico Café and Bakery | Coffee shop in Cypress, Houston TX',
@@ -17,6 +29,11 @@ export const pages = {
       'Browse specialty coffee, matcha, sourdough melts, signature focaccia, cupcakes, and other fresh bakes at MulliRico in Cypress, Houston.',
   },
 };
+
+export function pageForPath(pathname) {
+  const path = pathname.endsWith('/') ? pathname : pathname + '/';
+  return Object.keys(pages).find((page) => pages[page].path === path) ?? 'home';
+}
 
 export function cafeJsonLd() {
   return {
