@@ -51,6 +51,10 @@ function SiteFooter() {
         Café and bakery · Est. 2026 ·{' '}
         {SITE_STATE === 'open' ? 'Cypress, Houston' : site.openingText}
       </p>
+      <nav className="site-footer__privacy" aria-label="Social media privacy">
+        <a href="/privacy/">Social media privacy</a>
+        <a href="/data-deletion/">Data deletion</a>
+      </nav>
       <AnalyticsChoice />
     </footer>
   );

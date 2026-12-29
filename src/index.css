@@ -1038,3 +1038,89 @@ html.js .reveal.is-in .rv-d4 {
   cursor: pointer;
   border: 1px solid currentColor;
 }
+
+/* Social privacy and account requests */
+.notice {
+  width: min(100% - 2.5rem, 41rem);
+  margin: 0 auto;
+  padding-block: clamp(6.5rem, 12vw, 10rem) clamp(3rem, 8vw, 6rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.notice__label {
+  font: 500 0.78rem/1.5 var(--mr-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.notice h1,
+.notice h2 {
+  font-family: var(--mr-font-display-serif);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.notice h1 {
+  font-size: clamp(2.6rem, 9vw, 4.8rem);
+  margin: 0.65rem 0 1.2rem;
+  letter-spacing: -0.035em;
+}
+
+.notice h2 {
+  font-size: clamp(1.8rem, 5vw, 2.25rem);
+}
+.notice__lead {
+  font-size: clamp(1.1rem, 3vw, 1.25rem);
+}
+.notice section {
+  border-top: 1px solid var(--mr-cafe-camel);
+  margin-top: 2.15rem;
+  padding-top: 1.8rem;
+}
+.notice section p,
+.notice li {
+  margin-top: 0.9rem;
+}
+.notice ol {
+  list-style: decimal;
+  padding-left: 1.6rem;
+}
+.notice li {
+  padding-left: 0.4rem;
+}
+.notice li::marker {
+  font-weight: 700;
+}
+.notice a,
+.site-footer__privacy a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.notice .notice__action {
+  display: inline-block;
+  margin-top: 1.4rem;
+  background: var(--mr-cafe-roast);
+  color: var(--mr-cafe-base);
+  padding: 0.8rem 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.notice .notice__action:hover {
+  text-decoration: underline;
+}
+.site-footer__privacy {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 72rem;
+  margin: 0.6rem auto 0;
+  column-gap: 1.5rem;
+  font-size: var(--mr-text-sm);
+}
+.site-footer__privacy a {
+  padding-block: 0.65rem;
+}
+.site-footer__privacy a:focus-visible {
+  outline-color: var(--mr-cafe-base);
+}

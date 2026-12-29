@@ -1,10 +1,11 @@
 import { StrictMode } from 'react';
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import App from './App';
+import { pageForPath } from './seo';
 import './index.css';
 
 const container = document.getElementById('root');
-const page = /^\/menu\/?$/.test(window.location.pathname) ? 'menu' : 'home';
+const page = pageForPath(window.location.pathname);
 const app = (
   <StrictMode>
     <App page={page} />

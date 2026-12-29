@@ -3,9 +3,10 @@ import wordmarkEspresso from '../assets/brand/wordmark-cafe-espresso.svg';
 
 // Translucent chrome that materializes once the hero has scrolled by,
 // keeping Menu and Plan a visit available as the customer browses.
-function FloatingHeader({ isMenu = false }) {
+function FloatingHeader({ page }) {
+  const away = page !== 'home';
   const [scrolled, setScrolled] = useState(false);
-  const shown = isMenu || scrolled;
+  const shown = away || scrolled;
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,8 +24,8 @@ function FloatingHeader({ isMenu = false }) {
     >
       <a
         className="floating-header__brand"
-        href={isMenu ? '/' : '#top'}
-        aria-label={isMenu ? 'MulliRico home' : 'Back to top'}
+        href={away ? '/' : '#top'}
+        aria-label={away ? 'MulliRico home' : 'Back to top'}
         tabIndex={shown ? 0 : -1}
       >
         <img
@@ -39,14 +40,14 @@ function FloatingHeader({ isMenu = false }) {
         <a
           className="floating-header__menu"
           href="/menu/"
-          aria-current={isMenu ? 'page' : undefined}
+          aria-current={page === 'menu' ? 'page' : undefined}
           tabIndex={shown ? 0 : -1}
         >
           Menu
         </a>
         <a
           className="floating-header__cta"
-          href={isMenu ? '/#visit' : '#visit'}
+          href={away ? '/#visit' : '#visit'}
           tabIndex={shown ? 0 : -1}
         >
           Plan a visit

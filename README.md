@@ -385,3 +385,12 @@ Do not add yet unless requirements change:
 - Auth
 - Database
 - Dynamic order flow
+
+## Social media privacy
+
+The website serves the MulliRico Social Agent privacy policy at `/privacy/`
+and manual deletion instructions at `/data-deletion/` as public, prerendered
+HTML. Both pages are outside the analytics allowlist. The deletion link opens
+the café email address. It is an instructions URL, not an HTTP callback.
+Review these pages with the café owner whenever the service, data retention,
+contact details or request process changes.
